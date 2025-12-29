@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+
+    <title>Frontend Mentor | Intro component with sign up form</title>
+    <!-- font  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --red-400: hsl(0, 100%, 74%);
+        --green-400: hsl(154, 59%, 51%);
+        --green-600: hsla(154, 67%, 40%, 0.932);
+
+        --pruple-700: hsl(248, 32%, 49%);
+        --gray-900: hsl(249, 10%, 26%);
+        --gray-900-light: rgba(62, 60, 73, 0.297);
+
+        --purple-350: hsl(246, 25%, 77%);
+        --white: hsl(0, 0%, 100%);
+      }
+      .signup-form {
+        font-family: "Manrope", sans-serif;
+        background-image: url("images/bg-intro-mobile.png");
+        background-color: var(--red-400);
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1fr;
+        place-items: center;
+        padding: 6rem 3rem;
+        text-align: center;
+      }
+      .description,
+      .trial {
+        color: var(--white);
+      }
+      .description p {
+        letter-spacing: 0.05rem;
+        margin: 1rem 0;
+      }
+      .description p,
+      .trial p {
+        line-height: 1.8;
+      }
+      .trial {
+        width: 100%;
+        background-color: var(--pruple-700);
+        padding: 1.2rem 5rem;
+        border-radius: 1rem;
+        margin: 2rem 0;
+      }
+      .form-container {
+        background-color: var(--white);
+        border-radius: 1rem;
+        padding: 2rem 1.5rem;
+      }
+      .form-container form input {
+        width: 100%;
+        padding: 1rem;
+        font-weight: 700;
+        border-radius: 0.3rem;
+      }
+      .form-container form .info-input {
+        border: 0.7px solid var(--gray-900);
+        border-radius: 0.3rem;
+      }
+      form .info-input::placeholder {
+        font-weight: 700;
+        opacity: 0.8;
+      }
+      .form-container form div {
+        position: relative;
+      }
+      form .error-icon {
+        position: absolute;
+        bottom: 1rem;
+        right: 1rem;
+        width: 1.2rem;
+      }
+      .error-message {
+        margin-right: -7rem;
+        color: var(--red-400);
+        font-size: 0.8rem;
+        font-weight: 500;
+        line-height: 2rem;
+        text-align: right;
+      }
+      .form-container .submit-btn {
+        background-color: var(--green-400);
+        border: none;
+        color: var(--white);
+        text-transform: uppercase;
+        box-shadow: 0.04rem 0.2rem var(--green-600);
+        margin-bottom: 1rem;
+      }
+      .form-container .terms-condition {
+        color: var(--gray-900-light);
+        font-weight: 500;
+        font-size: 0.8rem;
+      }
+      .terms-condition strong {
+        color: var(--red-400);
+      }
+      .trial,
+      .form-container {
+        box-shadow: 0rem 0.4rem var(--gray-900-light);
+      }
+      .error-icon,
+      .error-message {
+        visibility: hidden;
+      }
+      .btn-fade {
+        opacity: 0.5;
+      }
+
+      @media (min-width: 1000px) {
+        .signup-form {
+          background-image: url("images/bg-intro-desktop.png");
+
+          min-height: 100vh;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          grid-template-areas: "content trial" "content form";
+
+          padding: 8rem 15rem;
+        }
+        .description {
+          grid-area: content;
+          text-align: left;
+        }
+        .description h1 {
+          font-size: 3.5rem;
+        }
+        .form-container {
+          grid-area: form;
+        }
+        .trial {
+          grid-area: trial;
+          width: 80%;
+          padding: 1.2rem 1rem;
+        }
+        .error-message {
+          margin-left: 4.5rem;
+        }
+        .form-container {
+          width: 80%;
+        }
+        .form-container .terms-condition{
+          font-size: 0.7rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header></header>
+    <main>
+      <section class="signup-form">
+        <div class="description">
+          <h1>Learn to code by watching others</h1>
+          <p>
+            See how experienced developers solve problems in real-time. Watching
+            scripted tutorials is great, but understanding how developers think
+            is invaluable.
+          </p>
+        </div>
+        <div class="trial">
+          <p><strong>Try it free 7 days</strong> then $20/mo. thereafter</p>
+        </div>
+        <div class="form-container">
+          <form action="">
+            <div>
+              <label for="fname"></label>
+              <input
+                class="info-input"
+                type="text"
+                id="fname"
+                placeholder="First Name"
+              />
+              <img class="error-icon" src="images/icon-error.svg" alt="" />
+            </div>
+            <span class="error-message">First Name cannot be empty</span>
+
+            <div>
+              <label for="lname"></label>
+              <input
+                class="info-input"
+                type="text"
+                id="lname"
+                placeholder="Last Name"
+              />
+              <img class="error-icon" src="images/icon-error.svg" alt="" />
+            </div>
+            <span class="error-message">Last Name cannot be empty</span>
+
+            <div>
+              <label for="email"></label>
+              <input
+                class="info-input"
+                type="email"
+                id="email"
+                placeholder="Email Address"
+              />
+              <img class="error-icon" src="images/icon-error.svg" alt="" />
+            </div>
+            <span class="error-message">Email Address cannot be empty</span>
+
+            <div>
+              <label for="pw"></label>
+              <input
+                class="info-input"
+                type="password"
+                id="pw"
+                placeholder="Password"
+              />
+              <img class="error-icon" src="images/icon-error.svg" alt="" />
+            </div>
+            <span class="error-message">Password cannot be empty</span>
+
+            <input
+              class="submit-btn"
+              type="submit"
+              value="Claim your free trial"
+            />
+          </form>
+          <span class="terms-condition">
+            By clicking the button you are agreeing to our
+            <strong>Terms and Services</strong>
+          </span>
+        </div>
+      </section>
+    </main>
+    <footer></footer>
+
+    <script>
+      const input__fname = document.querySelector("#fname");
+      const input__lname = document.querySelector("#lname");
+      const input__email = document.querySelector("#email");
+      const input__pw = document.querySelector("#pw");
+
+      const input__arr = [input__fname, input__lname, input__email, input__pw];
+
+      const submit__btn = document.querySelector(".submit-btn");
+      const error__msg = document.querySelectorAll(".error-message");
+      const error__icon = document.querySelectorAll(".error-icon");
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      submit__btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        console.log("clicked");
+        console.log(input__fname.value);
+        console.log(input__lname.value);
+        console.log(input__email.value);
+        console.log(input__pw.value);
+        input__arr.forEach((input, i) => {
+          if (input.value === "") {
+            error__msg[i].style.visibility = "visible";
+            error__icon[i].style.visibility = "visible";
+
+            submit__btn.setAttribute("disabled", true);
+            submit__btn.classList.add("btn-fade");
+          } else if (input.id === "email" && !emailRegex.test(input.value)) {
+            error__msg[i].style.visibility = "visible";
+          }
+        });
+
+        //if name empty, if email address not right format, if pw empty show error message and icon also change button disable
+      });
+    </script>
+  </body>
+</html>
